@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="theme-color" content="#fff8ed">
+  <meta name="description" content="Chapter 25 — a private birthday story made for Manar.">
+  <title>Chapter 25 — The Story of Manar</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23fff8ed'/%3E%3Cpath d='M20 42V22l12 12 12-12v20' fill='none' stroke='%23a74b70' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="./assets/fonts/Lora-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./assets/fonts/NotoNaskhArabic-Variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./css/reset.css">
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/typography.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/scenes.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">انتقلي إلى المحتوى</a>
+  <div class="paper-noise" aria-hidden="true"></div>
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <header class="experience-controls" aria-label="أدوات التجربة" hidden>
+    <div class="progress-wrap" aria-label="تقدم القصة">
+      <span id="progress-label" dir="ltr">01 / 10</span>
+      <span class="progress-track"><span id="progress-bar"></span></span>
+    </div>
+    <button id="audio-toggle" class="icon-button" type="button" aria-pressed="false" aria-label="تشغيل الموسيقى">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9v6h4l5 4V5L9 9H5Zm12.5 3a4.5 4.5 0 0 0-2-3.74v7.48A4.5 4.5 0 0 0 17.5 12Z"/></svg>
+    </button>
+  </header>
+
+  <main id="main" class="journey">
+    <section id="scene-invitation" class="scene scene--active scene--invitation" data-scene="invitation" aria-labelledby="invitation-title">
+      <div class="botanical botanical--tl" aria-hidden="true"></div>
+      <div class="botanical botanical--br" aria-hidden="true"></div>
+      <div class="scene-shell invitation-card">
+        <div class="eyebrow" lang="en">An exclusive invitation</div>
+        <div class="lock-mark" aria-hidden="true"><span></span></div>
+        <h1 id="invitation-title" class="display-title" lang="en" dir="ltr">For Manar Only.</h1>
+        <p class="arabic-copy">هاي الدعوة مش لأي حدا، هاي لدكتورتنا المفضلة وبس.</p>
+        <form id="pin-form" class="pin-form" novalidate>
+          <fieldset>
+            <legend class="sr-only">أدخلي الرمز المكوّن من أربع خانات</legend>
+            <label class="pin-label" for="pin-input">الرمز الخاص</label>
+            <input id="pin-input" name="pin" class="pin-input" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="[0-9]{4}" aria-describedby="pin-error" autofocus>
+          </fieldset>
+          <p id="pin-error" class="form-message" role="alert" aria-live="polite"></p>
+          <button class="button button--primary" type="submit" lang="en">Unlock Your Surprise <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="micro-note">دعوة رقمية شخصية · الرمز بوابة لطيفة وليس حماية أمنية</p>
+      </div>
+    </section>
+
+    <section id="scene-envelope" class="scene scene--envelope" data-scene="envelope" aria-labelledby="envelope-title" hidden inert>
+      <div class="scene-shell scene-shell--center">
+        <div class="eyebrow" lang="en">A note made just for you</div>
+        <h2 id="envelope-title" class="scene-title" lang="en">You've Got a Letter</h2>
+        <p class="arabic-copy">إلى الدكتورة منور، في مفاجأة صغيرة معمولة مخصوص عشانك.</p>
+        <button id="envelope-button" class="envelope" type="button" aria-label="افتحي الرسالة">
+          <span class="envelope-back"></span>
+          <span class="letter-card">
+            <small lang="en">For Dr. Manar</small>
+            <strong class="script" lang="en">With love</strong>
+            <span>30 · 11 · 2026</span>
+          </span>
+          <span class="envelope-front"></span>
+          <span class="envelope-flap"></span>
+          <span class="wax-seal" aria-hidden="true">M</span>
+        </button>
+        <button id="open-letter" class="button button--primary" type="button" lang="en">Open Your Letter</button>
+        <p id="envelope-status" class="form-message" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="scene-countdown" class="scene scene--countdown" data-scene="countdown" aria-labelledby="countdown-title" hidden inert>
+      <div class="halo" aria-hidden="true"></div>
+      <div class="scene-shell scene-shell--center">
+        <div class="eyebrow" lang="en">A beautiful moment is near</div>
+        <h2 id="countdown-title" class="scene-title" lang="en">Something Special Is Coming</h2>
+        <p class="script script--large" lang="en">Dear Manar,</p>
+        <p class="arabic-copy">في مفاجأة صغيرة بتستناكي يا منور، بس الحلو بدّه شوية صبر.</p>
+        <div id="countdown" class="countdown" role="timer" aria-label="الوقت المتبقي حتى عيد الميلاد" dir="ltr">
+          <div><strong data-unit="days">00</strong><span>Days</span></div>
+          <div><strong data-unit="hours">00</strong><span>Hours</span></div>
+          <div><strong data-unit="minutes">00</strong><span>Minutes</span></div>
+          <div><strong data-unit="seconds">00</strong><span>Seconds</span></div>
+        </div>
+        <p class="closing-line" lang="en">Good things are worth waiting for.</p>
+        <p class="micro-note">يعتمد العدّ على ساعة جهازك.</p>
+      </div>
+    </section>
+
+    <section id="scene-reveal" class="scene scene--reveal" data-scene="reveal" aria-labelledby="reveal-title" hidden inert>
+      <div class="scene-shell scene-shell--center reveal-content">
+        <p class="date-line" lang="en">November 30, 2026</p>
+        <p class="script script--large reveal-step" lang="en">Happy Birthday</p>
+        <h2 id="reveal-title" class="hero-name reveal-step" lang="en">Dr. Manar</h2>
+        <div class="chapter-badge reveal-step"><span lang="en">Chapter</span><strong>25</strong></div>
+        <p class="arabic-copy reveal-step">كل عام وإنتِ بخير يا منور، اليوم بتبدأ حكاية جديدة من حياتك، وإن شاء الله تكون أجمل من كل اللي قبلها.</p>
+        <button class="button button--primary reveal-step" type="button" data-next lang="en">Begin Your Story</button>
+      </div>
+    </section>
+
+    <section id="scene-prescription" class="scene scene--prescription" data-scene="prescription" aria-labelledby="prescription-title" hidden inert>
+      <div class="scene-shell scene-shell--wide">
+        <article class="prescription-paper">
+          <header class="prescription-head">
+            <div><span class="eyebrow" lang="en">Manar's Pharmacy of Happiness</span><h2 id="prescription-title" lang="en">Birthday Prescription</h2></div>
+            <span class="rx" aria-hidden="true">℞</span>
+          </header>
+          <dl class="patient-grid" lang="en" dir="ltr">
+            <div><dt>Patient</dt><dd>Dr. Manar</dd></div><div><dt>Age</dt><dd>25</dd></div><div><dt>Date</dt><dd>30/11/2026</dd></div>
+          </dl>
+          <div class="diagnosis"><span lang="en">Diagnosis</span><p>حنية وطموح وعصبية زايدة شوي.</p></div>
+          <h3 lang="en">The Prescription</h3>
+          <ul class="dose-list">
+            <li>جرعة سعادة كل صباح.</li><li>جرعة نجاح مع كل خطوة.</li><li>راحة بال عند اللزوم.</li><li>دلع وحب بكمية غير محدودة.</li><li>الابتعاد عن العصبية قدر الإمكان.</li>
+          </ul>
+          <div class="prescription-meta"><p><span>مدة العلاج</span><strong>مدى الحياة.</strong></p><p><span>الآثار الجانبية</span><strong>ابتسامة دائمة بإذن الله.</strong></p></div>
+          <footer class="prescription-footer"><p class="script" lang="en">Prescribed with love,<br>your brother.</p><p class="micro-note">وصفة عيد ميلاد خيالية وليست نصيحة طبية.</p></footer>
+        </article>
+        <div class="scene-action"><button class="button button--primary" type="button" data-next lang="en">Prescription Accepted</button></div>
+      </div>
+    </section>
+
+    <section id="scene-cake" class="scene scene--cake" data-scene="cake" aria-labelledby="cake-title" hidden inert>
+      <div class="scene-shell scene-shell--center">
+        <div class="eyebrow" lang="en">A tiny ritual for a big year</div>
+        <h2 id="cake-title" class="scene-title" lang="en">Make a Birthday Wish</h2>
+        <p class="arabic-copy">غمّضي عيونك يا منور، اتمني أمنية من قلبك، وبعدين طفي الشمع.</p>
+        <div class="cake-stage" aria-label="كعكة عيد ميلاد عليها ثلاث شمعات">
+          <button class="candle candle--1" type="button" aria-label="إطفاء الشمعة الأولى"><span class="flame"></span><span class="wick"></span><span class="candle-stick"></span><span class="smoke"></span></button>
+          <button class="candle candle--2" type="button" aria-label="إطفاء الشمعة الثانية"><span class="flame"></span><span class="wick"></span><span class="candle-stick"></span><span class="smoke"></span></button>
+          <button class="candle candle--3" type="button" aria-label="إطفاء الشمعة الثالثة"><span class="flame"></span><span class="wick"></span><span class="candle-stick"></span><span class="smoke"></span></button>
+          <div class="cake-top"><span class="cake-number" aria-hidden="true">25</span></div>
+          <div class="cake-layer cake-layer--top"><span></span><i></i><i></i><i></i></div>
+          <div class="cake-layer cake-layer--bottom"><span class="cake-inscription">Manoor</span></div>
+          <div class="cake-plate"></div>
+        </div>
+        <div class="mic-panel">
+          <button id="mic-button" class="button button--secondary" type="button">استخدمي النفخ عبر الميكروفون</button>
+          <p class="micro-note">سنحلّل الصوت لحظيًا على جهازك فقط؛ لن نسجله أو نرسله أو نحفظه. ويمكنك دائمًا لمس كل شمعة بدلًا من ذلك.</p>
+          <p id="mic-status" class="form-message" role="status" aria-live="polite"></p>
+        </div>
+        <div id="cake-success" class="cake-success" hidden>
+          <h3 lang="en">Happy 25th Birthday, Dr. Manar!</h3><p>يا رب كل أمنياتك تتحقق.</p>
+          <button class="button button--primary" type="button" data-next lang="en">Read Your Letter</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="scene-letter" class="scene scene--letter" data-scene="letter" aria-labelledby="letter-title" hidden inert>
+      <div class="scene-shell scene-shell--wide">
+        <article class="brother-letter">
+          <div class="letter-heading"><span class="eyebrow" lang="en">A letter from your brother</span><h2 id="letter-title">إلى أختي وحبيبتي منور،</h2><button id="reveal-letter" class="text-button" type="button">إظهار الرسالة كاملة</button></div>
+          <div id="letter-body" class="letter-body">
+            <p>كل عام وإنتِ بخير يا أغلى أخت، وكل عام وإنتِ أقرب لأحلامك وطموحاتك.</p>
+            <p>بتمنالك بعمر الـ25 أيام حلوة تشبه قلبك، وسنين مليانة بالفرح والراحة والإنجازات.</p>
+            <p>من نجاح لنجاح يا دكتورتنا، والله يسعدك ويهنيكي ويحققلك كل اللي بتتمنيه، ويعوضك عن كل لحظة تعب تعبتيها.</p>
+            <p>الله يحفظلي إياكي، ويضل الضحك ما يفارق وجهك، وأضل أشوفك بأعلى المراتب وفخور فيكي دايمًا.</p>
+            <p>كل عام وإنتِ منورة حياتنا يا منور.</p>
+          </div>
+          <p class="signature script" lang="en">With love, your brother.</p>
+        </article>
+        <div class="scene-action"><button class="button button--primary" type="button" data-next lang="en">Continue the Story</button></div>
+      </div>
+    </section>
+
+    <section id="scene-wishes" class="scene scene--wishes" data-scene="wishes" aria-labelledby="wishes-title" hidden inert>
+      <div id="wish-sky" class="wish-sky" aria-hidden="true"></div>
+      <div class="scene-shell scene-shell--center">
+        <div class="eyebrow" lang="en">A note to the year ahead</div>
+        <h2 id="wishes-title" class="scene-title" lang="en">Dear Future Manar...</h2>
+        <p class="arabic-copy">شو بتتمني تحققي بعمر الـ25 يا دكتورتنا؟</p>
+        <form id="wish-form" class="wish-form">
+          <label for="wish-input">اكتبي أمنيتك — ستبقى داخل هذه اللحظة فقط</label>
+          <textarea id="wish-input" rows="4" maxlength="280" placeholder="أتمنى..." autocomplete="off"></textarea>
+          <p id="wish-error" class="form-message" role="alert" aria-live="polite"></p>
+          <button class="button button--primary" type="submit" lang="en">Send My Wishes to the Sky</button>
+          <button id="skip-wish" class="text-button" type="button">تخطي بهدوء</button>
+        </form>
+        <div id="wish-success" class="wish-success" hidden>
+          <p>يا رب كل أمنية بقلبك تصير حقيقة، وكل خطوة بحياتك تقربك من أحلامك.</p>
+          <p class="script" lang="en">May all your dreams come true.</p>
+          <button class="button button--primary" type="button" data-next lang="en">One Last Surprise</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="scene-gift" class="scene scene--gift" data-scene="gift" aria-labelledby="gift-title" hidden inert>
+      <div class="scene-shell scene-shell--center">
+        <div class="eyebrow" lang="en">Because one surprise wasn't enough</div>
+        <h2 id="gift-title" class="scene-title" lang="en">One Last Surprise</h2>
+        <p class="arabic-copy">فكرتي خلصنا؟ لسه في جرعة دلع صغيرة من أخوكي.</p>
+        <button id="gift-box" class="gift-box" type="button" aria-label="افتحي الهدية">
+          <span class="gift-lid"><i></i></span><span class="gift-body"><i></i></span><span class="gift-bow"><i></i><i></i></span>
+        </button>
+        <button id="open-gift" class="button button--primary" type="button" lang="en">Open Your Gift</button>
+        <article id="gift-card" class="financial-card" hidden>
+          <header><div class="bank-mark" aria-hidden="true"><i></i><i></i><i></i></div><div><strong>بنك فلسطين</strong><span lang="en">Bank of Palestine</span></div><small>Birthday Gift</small></header>
+          <div class="gift-amount"><span lang="en">Amount</span><strong dir="ltr">50.00 <small>ILS</small></strong></div>
+          <dl><div><dt>المستفيدة</dt><dd>منار · Manar</dd></div><div><dt>المناسبة</dt><dd lang="en">25th Birthday</dd></div><div><dt>التاريخ</dt><dd dir="ltr">30/11/2026</dd></div><div><dt>من</dt><dd>Your Brother</dd></div></dl>
+          <p>هاي جرعة دلع صغيرة من أخوكي، اصرفيها على إشي ببسطك.</p>
+          <footer>بطاقة هدية شخصية وليست إيصالًا رسميًا أو إثبات تحويل بنكي.</footer>
+        </article>
+        <div id="gift-next" class="scene-action" hidden><button class="button button--primary" type="button" data-next lang="en">One More Thing...</button></div>
+      </div>
+    </section>
+
+    <section id="scene-ending" class="scene scene--ending" data-scene="ending" aria-labelledby="ending-title" hidden inert>
+      <div class="credits scene-shell scene-shell--center">
+        <p class="eyebrow credit-line" lang="en">A Little Story Made for You</p>
+        <h2 id="ending-title" class="credit-line" lang="en">Chapter 25</h2>
+        <p class="credit-line">بطلة الحكاية</p>
+        <p class="hero-name credit-line" lang="en">Dr. Manar</p>
+        <p class="credit-line">25 سنة من الحنية والطموح والجمال.</p>
+        <p class="script credit-line" lang="en">And the best is yet to come...</p>
+        <p class="credit-line">خلصت المفاجأة، بس أمنياتي إلك ما بتخلص.</p>
+        <p class="credit-line">من نجاح لنجاح يا منور، والله يسعدك ويهنيكي طول العمر.</p>
+        <p class="ending-wish credit-line" lang="en">Happy Birthday, Sis.</p>
+        <p class="credit-line" lang="en">To be continued...</p>
+        <p class="credit-line small-credit" lang="en">Designed &amp; Developed with Love by Your Brother.</p>
+        <p class="credit-line date-line">30.11.2026</p>
+        <button id="replay" class="button button--ghost credit-line" type="button" lang="en">Replay Your Story</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <noscript><p class="noscript">هذه التجربة التفاعلية تحتاج JavaScript. فعّليه ثم افتحي الصفحة من جديد.</p></noscript>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

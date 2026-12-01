@@ -1,0 +1,7 @@
+:root{
+  --peach:#ffc6a8;--pink:#f4a9c2;--yellow:#fae5a0;--cream:#fff8ed;--rose:#a74b70;--brown:#795447;--gold:#c9a46c;--white:#fffcf8;
+  --ink:#51372f;--ink-soft:#795447;--rose-dark:#7f3052;--line:rgba(121,84,71,.24);--shadow:0 24px 70px rgba(91,55,46,.14);--shadow-soft:0 12px 32px rgba(91,55,46,.1);
+  --font-display:"Lora",Georgia,serif;--font-script:"Great Vibes","Brush Script MT",cursive;--font-arabic:"Noto Naskh Arabic","Times New Roman",serif;
+  --space-1:.5rem;--space-2:1rem;--space-3:1.5rem;--space-4:2rem;--space-5:3rem;--space-6:4.5rem;
+  --radius-sm:.75rem;--radius:1.25rem;--radius-lg:2rem;--ease:cubic-bezier(.2,.7,.2,1);--duration:650ms;
+}
